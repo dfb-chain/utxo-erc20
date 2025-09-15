@@ -17,7 +17,7 @@ contract GasComparisonTest is Test {
 
     function test_OriginalTransfer() public {
         token.mint(alice, 1000);
-        
+
         vm.prank(alice);
         token.transfer(bob, 500);
     }
@@ -28,14 +28,14 @@ contract GasComparisonTest is Test {
 
     function test_OriginalTransferWithChange() public {
         token.mint(alice, 1000);
-        
+
         vm.prank(alice);
         token.transfer(bob, 300);
     }
 
     function test_OriginalBurn() public {
         token.mint(alice, 1000);
-        
+
         vm.prank(alice);
         token.burn(300);
     }
@@ -45,7 +45,7 @@ contract GasComparisonTest is Test {
         token.mint(alice, 200);
         token.mint(alice, 300);
         token.mint(alice, 400);
-        
+
         vm.prank(alice);
         token.consolidate(10);
     }
@@ -53,11 +53,11 @@ contract GasComparisonTest is Test {
     function test_OriginalTransferWithInputs() public {
         token.mint(alice, 1000);
         token.mint(alice, 500);
-        
+
         bytes32[] memory outputs = token.outputsOf(alice);
         bytes32[] memory inputIds = new bytes32[](1);
         inputIds[0] = outputs[0];
-        
+
         vm.prank(alice);
         token.transferWithInputs(inputIds, bob, 300);
     }
